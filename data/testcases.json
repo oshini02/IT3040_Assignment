@@ -1,0 +1,16 @@
+[
+  {
+    "id": "Pos_Fun_0101",
+    "name": "Convert informal daily statement",
+    "len_type": "S",
+    "input": "mama aluth wedaak patan gaththa",
+    "expected": "මම අලුත් වැඩක් පටන් ගත්ත",
+    "coverage": [
+      "Daily language usage",
+      "Past tense",
+      "S (≤30 characters)",
+      "Accuracy validation"
+    ],
+    "notes": "Original positive test case"
+  }
+]
