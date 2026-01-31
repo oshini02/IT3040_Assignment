@@ -1,19 +1,12 @@
 {
-  "name": "new-folder",
+  "name": "itpm-assignment-1",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "Playwright automated tests for transliteration assignment",
   "scripts": {
-    "test": "playwright test",
-    "run": "node scripts/run-and-export.mjs"
+    "test": "npx playwright test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
+  "devDependencies": {
     "@playwright/test": "^1.58.1"
-  },
-  "directories": {
-    "test": "tests"
   }
 }

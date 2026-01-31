@@ -1,0 +1,11 @@
+[
+  {
+    "id": "Pos_Fun_0101",
+    "name": "Convert informal daily statement",
+    "input": "mama aluth wedaak patan gaththa",
+    "expected": "මම අලුත් වැඩක් පටන් ගත්ත",
+    "actual": "Singlish ↔ English Translator\nHelp\nSwitch Typing Language\nSinglish\nSinhala\nFeatures\nWord Autocorrect\nAutomatically correct common typos in input.\nSinglish Touchpad\nඅ\nආ\nඇ\nඈ\nඉ\nඊ\nඋ\nඌ\nඍ\nඎ\nඏ\nඐ\nඑ\nඒ\nඓ\nඔ\nඕ\nඖ\nක\nඛ\nග\nඝ\nඞ\nඟ\nච\nඡ\nජ\nඣ\nඤ\nට\nඨ\nඩ\nඪ\nණ\nඬ\nත\nථ\nද\nධ\nන\nඳ\nප\nඵ\nබ\nභ\nම\nඹ\nය\nර\nල\nව\nශ\nෂ\nස\nහ\nෆ\nළ\nා\nැ\nෑ\nි\nී\nු\nූ\nෘ\nෙ\nේ\nෛ\nො\nෝ\nෟ\nං\nඃ\n්\n්‍ර\n්‍ය\n⌫\n␣\nSinglish\nSinhala\n🗑️ Clear",
+    "status": "Fail",
+    "issue": "Mismatch between expected and actual output."
+  }
+]

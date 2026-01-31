@@ -1,18 +1,8 @@
-import { test } from '@playwright/test';
-import fs from 'node:fs';
-import path from 'node:path';
+const { test, expect } = require('@playwright/test');
+const fs = require('fs');
+const path = require('path');
 
-type Case = {
-  id: string;
-  name: string;
-  len_type: 'S' | 'M' | 'L';
-  input: string;
-  expected: string;
-  coverage: string[];
-  notes: string;
-};
-
-function normalize(s: string): string {
+function normalize(s) {
   return (s ?? '')
     .replace(/\r\n/g, '\n')
     .replace(/[ \t]+/g, ' ')
@@ -24,7 +14,7 @@ test('Run all transliteration scenarios and record Pass/Fail', async ({ page }) 
 
   fs.mkdirSync('out', { recursive: true });
 
-  const cases: Case[] = JSON.parse(
+  const cases = JSON.parse(
     fs.readFileSync(path.join('data', 'testcases.json'), 'utf-8')
   );
 
@@ -32,10 +22,10 @@ test('Run all transliteration scenarios and record Pass/Fail', async ({ page }) 
     waitUntil: 'domcontentloaded'
   });
 
-  const inputBox = page.locator('textarea').nth(0);
-  const outputBox = page.locator('textarea').nth(1);
+  const inputBox = page.locator('textarea');
+  const outputBox = page.locator('div').filter({ hasText: /.+/ }).first();
 
-  const results: any[] = [];
+  const results = [];
 
   for (const tc of cases) {
     await inputBox.fill('');
@@ -46,9 +36,10 @@ test('Run all transliteration scenarios and record Pass/Fail', async ({ page }) 
       await inputBox.type(tc.input, { delay: 2 });
     }
 
-    await page.waitForTimeout(350);
+    await expect(outputBox).toBeVisible({ timeout: 10000 });
+    await expect(outputBox).not.toHaveText('', { timeout: 10000 });
 
-    const actual = await outputBox.inputValue();
+    const actual = await outputBox.innerText();
 
     const expN = normalize(tc.expected);
     const actN = normalize(actual);
